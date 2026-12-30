@@ -241,7 +241,8 @@ $('#makeCalendar').addEventListener('click', () => {
   if(!start) return toast('Pick a start date');
   const freq = Math.max(1, +$('#freqDays').value||3);
   const n = Math.max(1, +$('#numPosts').value||10);
-  const hour = Math.min(23, Math.max(0, +$('#postHour').value||10));
+  if (!Number.isInteger(n) || n > 1000 || !Number.isInteger(freq) || freq > 365) return toast("Use up to 1000 posts and 365 days between posts");
+  const hour = Math.min(23, Math.max(0, Number($('#postHour').value || 10)));
   const rows = [];
   const now = new Date(start + 'T00:00:00');
   for(let i=0;i<n;i++){
